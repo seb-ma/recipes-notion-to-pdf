@@ -10,6 +10,13 @@
 		}
 	}
 
+	/* No footer on the pages left blank to start a section on a right page */
+	@page :blank {
+		@bottom-center {
+			content: none;
+		}
+	}
+
 	.recipe-section {
 		break-after: always;
 		break-before: right;
@@ -98,11 +105,19 @@ h1.recipe {
 	line-height: 2.5rem;
 	padding: 1rem;
 	position: absolute;
-	width: inherit;
+	/* Stay above the picture, and as wide as it */
+	left: 0;
+	right: 0;
+	top: 0;
+	margin: 0;
+	z-index: 1;
 }
 
 .footerIndex {
-	display: none;
+	/* Hidden but not "display: none", which would disable string-set */
+	height: 0;
+	overflow: hidden;
+	visibility: hidden;
 	string-set: footerIndex content(text);
 }
 
@@ -121,7 +136,9 @@ h1.recipe {
 }
 
 .title {
+	align-self: flex-start;
 	flex: none;
+	position: relative;
 	width: calc(75% - 1rem);
 }
 

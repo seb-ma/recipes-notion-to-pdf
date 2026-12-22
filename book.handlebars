@@ -15,32 +15,12 @@
 	<!-- CSS libraries -->
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" />
 
-	<!-- paged.js library (css media print) -->
-	<script src="https://cdn.jsdelivr.net/npm/pagedjs/dist/paged.polyfill.js"></script>
-
 	<title>{{title}}</title>
 
 	<!-- CSS from style.css -->
 	<style>
 	{{&cssBook}}
 	</style>
-
-	<script>
-		// Checked by Puppeteer
-		window.fullRender = false;
-		// Called by pagedjs
-		class MyHandler extends Paged.Handler {
-			constructor(chunker, polisher, caller) {
-				super(chunker, polisher, caller);
-			}
-
-			afterRendered(pages) {
-				console.info("End of pagedjs rendering");
-				window.fullRender = true;
-			};
-		}
-		Paged.registerHandlers(MyHandler);
-	</script>
 </head>
 
 <body>
