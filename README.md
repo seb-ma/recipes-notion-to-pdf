@@ -17,7 +17,6 @@ For each recipe, it displays:
 - tags
 - number of people
 - preparation duration
-- preparation duration
 - cooking duration
 - rest duration
 - temperature
