@@ -75,6 +75,9 @@ Images which cannot be loaded are reported as warnings and left out of the PDF.
 deno task check     # format, lint and types
 deno task test      # unit tests, without access to Notion
 deno task test:pdf  # PDF generation with WeasyPrint (needs it installed, and network access)
+deno task lint      # format and fix the sources
+deno task update:deps
+deno task clean     # remove coverage/ and the recipes.html/pdf generated in the project folder
 ```
 
 ## Possible replacement of WeasyPrint

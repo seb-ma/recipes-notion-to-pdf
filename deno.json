@@ -6,7 +6,10 @@
 		"start": "deno run --allow-read --allow-write --allow-env --allow-run --allow-net=api.notion.com src/main.ts",
 		"test": "deno test --allow-read --allow-write --allow-env --allow-run",
 		"test:pdf": "PDF_TEST=1 deno test --allow-read --allow-write --allow-env --allow-run tests/pdf_test.ts",
-		"check": "deno fmt --check && deno lint && deno check src tests"
+		"check": "deno fmt --check && deno lint && deno check src tests",
+		"lint": "deno fmt && deno lint --fix",
+		"update:deps": "deno upgrade; deno update --latest",
+		"clean": "rm -rf coverage recipes.html recipes.pdf"
 	},
 	"imports": {
 		"@notionhq/client": "npm:@notionhq/client@^5.35.2",
